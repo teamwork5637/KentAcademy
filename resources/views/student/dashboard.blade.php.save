@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Личный кабинет</title>
+
+<form method="POST"
+      action="{{ route('student.logout') }}">
+@csrf
+
+<button type="submit">
+Выйти
+</button>
+
+</form>
+
+<style>
+
+body{
+    background:#021857;
+    color:white;
+    font-family:Arial,sans-serif;
+    margin:0;
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.header{
+    margin-bottom:30px;
+}
+
+.grid{
+    display:grid;
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:25px;
+}
+
+.status{
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:999px;
+    background:#f5a623;
+    color:#021857;
+    font-weight:700;
+}
+
+h1,h2,h3{
+    margin-top:0;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>Личный кабинет студента</h1>
+</div>
+
+<div class="grid">
+
+<div class="card">
+    <h2>{{ $student->full_name }}</h2>
+    <p>Email: {{ $student->email }}</p>
+    <p>Телефон: {{ $student->phone }}</p>
+</div>
+
+<div class="card">
+    <h3>Информация о поступлении</h3>
+
+    <p><strong>Университет:</strong> {{ $student->university }}</p>
+
+    <p>
+        <strong>Статус:</strong>
+        <span class="status">
+            {{ $student->status }}
+        </span>
+    </p>
+</div>
+
+<div class="card">
+    <h3>Документы</h3>
+
+    <form method="POST"
+          action="{{ route('student.upload.document') }}"
+          enctype="multipart/form-data">
+
+        @csrf
+
+        <input type="file"
+               name="document"
+               required>
+
+        <br><br>
+
+        <button type="submit">
+            Загрузить документ
+        </button>
+
+    </form>
+
+    @if ($errors->has('document'))
+        <p style="color:red">
+            {{ $errors->first('document') }}
+        </p>
+    @endif
+
+    @if (session('success'))
+        <p style="color:lime">
+            {{ session('success') }}
+        </p>
+    @endif
+</div>
+
+@if($student->documents)
+
+    <h4>Загруженные документы</h4>
+
+    <ul>
+
+
+    @endforeach
+
+    </ul>
+
+@endif
+
+</div>
+
+</div>
+
+</body>
+</html>

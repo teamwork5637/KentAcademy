@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Livewire\Chat;
+use App\Models\Student;
+use App\Models\StudentMessage;
+use Illuminate\Support\Facades\Auth;
+
+use Livewire\Component;
+
+class Conversation extends Component
+{
+
+public $students;
+
+public $selectedStudent = null;
+
+public $message = '';
+
+public function mount()
+{
+    $this->students = Student::orderBy('full_name')->get();
+
+    if ($this->students->count()) {
+        $this->selectedStudent = $this->students->first();
+    }
+}
+
+
+    public function render()
+    {
+        return view('livewire.chat.conversation');
+    }
+}

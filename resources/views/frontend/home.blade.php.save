@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ __('site.page_title') }}</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+    background: linear-gradient(
+        135deg,
+        #020B2D 0%,
+        #071B4A 50%,
+        #020B2D 100%
+    );
+    color:white;
+    min-height:100vh;
+    background-attachment:fixed;
+}
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+header{
+padding:20px 0;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#f59e0b;
+}
+
+.hero{
+    padding:100px 0;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+
+
+.hero h1{
+font-size:52px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+color:#cbd5e1;
+margin-bottom:40px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+background:#f59e0b;
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+}
+
+.section{
+padding:80px 0;
+}
+
+.section-title{
+text-align:center;
+font-size:36px;
+margin-bottom:50px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#1e293b;
+padding:30px;
+border-radius:12px;
+}
+
+.card h3{
+margin-bottom:15px;
+color:#f59e0b;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:25px;
+    margin-top:60px;
+}
+
+.stat{
+    background:#1e293b;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.stat h3{
+    color:#f59e0b;
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.stat p{
+    margin:0;
+    color:white;
+}
+
+.contact-form{
+    max-width:600px;
+    margin:0 auto;
+    text-align:center;
+}
+
+.contact-form h2{
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+.contact-form input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.contact-form button{
+    width:100%;
+    padding:15px;
+    background:#f59e0b;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.contact-form button:hover{
+    opacity:0.9;
+}
+
+footer{
+padding:40px 0;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.1);
+color:#94a3b8;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:34px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.advantages div{
+background:#1e293b;
+padding:12px 18px;
+border-radius:8px;
+font-size:16px;
+}
+}
+
+.whatsapp-button{
+position:fixed;
+right:20px;
+bottom:20px;
+width:70px;
+height:70px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:32px;
+text-decoration:none;
+z-index:99999;
+box-shadow:0 0 25px rgba(37,211,102,.5);
+}
+
+.whatsapp-button:hover{
+transform:scale(1.12);
+transition:all .3s ease;
+}
+
+.whatsapp-button{
+animation:whatsappPulse 2.5s infinite;
+}
+
+@keyframes whatsappPulse{
+
+0%{
+box-shadow:0 0 0 0 rgba(37,211,102,.7);
+}
+
+70%{
+box-shadow:0 0 0 25px rgba(37,211,102,0);
+}
+
+100%{
+box-shadow:0 0 0 0 rgba(37,211,102,0);
+}
+
+}
+
+.whatsapp-button{
+animation:
+whatsappPulse 2.5s infinite,
+whatsappShake 6s infinite;
+}
+
+@keyframes whatsappShake{
+
+0%{
+transform:rotate(0deg);
+}
+
+2%{
+transform:rotate(-12deg);
+}
+
+4%{
+transform:rotate(12deg);
+}
+
+6%{
+transform:rotate(-12deg);
+}
+
+8%{
+transform:rotate(12deg);
+}
+
+10%{
+transform:rotate(0deg);
+}
+
+100%{
+transform:rotate(0deg);
+}
+
+}
+
+@keyframes whatsappPulse{
+
+0%{
+box-shadow:0 0 0 0 rgba(37,211,102,.7);
+}
+
+70%{
+box-shadow:0 0 0 25px rgba(37,211,102,0);
+}
+
+100%{
+box-shadow:0 0 0 0 rgba(37,211,102,0);
+}
+
+}
+
+.whatsapp-tooltip{
+position:absolute;
+right:90px;
+white-space:nowrap;
+
+background:#1e293b;
+color:white;
+
+padding:10px 15px;
+border-radius:10px;
+
+font-size:14px;
+font-weight:600;
+
+box-shadow:0 4px 15px rgba(0,0,0,.25);
+
+animation:
+    tooltipAttention 3s ease-in-out infinite,
+    tooltipShowHide 17s infinite;
+
+
+}
+
+
+.language-dropdown{
+    position:relative;
+}
+
+.language-btn{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:12px;
+
+    padding:10px 14px;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.language-btn:hover{
+    background:rgba(255,255,255,.08);
+}
+
+.language-btn img{
+    width:24px;
+    height:16px;
+    border-radius:3px;
+}
+
+.language-menu{
+    position:absolute;
+    top:55px;
+    right:0;
+
+    min-width:220px;
+
+    background:#1e293b;
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:16px;
+
+    padding:10px;
+
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(10px);
+
+    transition:.3s;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.35);
+
+    z-index:9999;
+}
+
+.language-menu.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.language-menu a{
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+    padding:12px 14px;
+
+    color:white;
+    text-decoration:none;
+
+    border-radius:12px;
+
+    transition:.25s;
+}
+
+.language-menu a:hover{
+    background:rgba(245,158,11,.15);
+    color:#f59e0b;
+
+    transform:translateX(4px);
+}
+
+.success-message {
+    background: rgba(40, 167, 69, 0.15);
+    color: #7CFF9A;
+    border: 1px solid #28a745;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(40, 167, 69, 0.3);
+}
+
+.language-menu img{
+    width:26px;
+    height:18px;
+
+    border-radius:4px;
+
+    flex-shrink:0;
+}
+/*
+.language-dropdown:hover .language-menu{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+*/
+
+}
+
+
+@keyframes tooltipAttention{
+
+    0%,100%{
+        transform:translateY(0) scale(1);
+    }
+
+    50%{
+        transform:translateY(-4px) scale(1.03);
+    }
+}
+
+@keyframes tooltipShowHide{
+
+    0%{
+        opacity:0;
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    60%{
+        opacity:1;
+    }
+
+    75%{
+        opacity:0;
+    }
+
+    100%{
+        opacity:0;
+    }
+}
+
+@keyframes tooltipShow{
+
+    0%{
+        opacity:0;
+        transform:translateY(-50%) translateX(20px);
+    }
+
+    10%{
+        opacity:1;
+        transform:translateY(-50%) translateX(0);
+    }
+
+    40%{
+        opacity:1;
+        transform:translateY(-50%) translateX(0);
+    }
+
+    50%{
+        opacity:0;
+        transform:translateY(-50%) translateX(20px);
+    }
+
+    100%{
+        opacity:0;
+        transform:translateY(-50%) translateX(20px);
+    }
+}
+
+@keyframes tooltipFloat{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-4px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+
+
+@media(max-width:768px){
+
+.whatsapp-button{
+width:70px;
+height:70px;
+right:18px;
+bottom:18px;
+}
+
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="container nav">
+
+<div class="logo">
+KENT ACADEMY
+</div>
+
+@php
+$flags = [
+    'ru' => 'ru',
+    'en' => 'gb',
+    'tm' => 'tm',
+    'az' => 'az',
+    'kk' => 'kz',
+    'tr' => 'tr',
+    'ar' => 'sa'
+];
+
+$languageNames = [
+    'ru' => 'Русский',
+    'en' => 'English',
+    'tm' => 'Türkmençe',
+    'az' => 'Azərbaycan',
+    'kk' => 'Қазақша',
+    'tr' => 'Türkçe',
+    'ar' => 'العربية'
+];
+@endphp
+
+<div class="language-dropdown">
+    <button class="language-btn">
+        <img src="/flags/{{ $flags[app()->getLocale()] ?? 'ru' }}.svg" alt="">
+        {{ strtoupper(app()->getLocale()) }}
+        ▼
+    </button>
+<div class="language-menu">
+    @foreach(['ru','en','tm','az','kk','tr','ar'] as $locale)
+        <a href="/{{ $locale }}">
+            <img src="/flags/{{ $flags[$locale] }}.svg" alt="">
+            {{ $languageNames[$locale] }}
+        </a>
+    @endforeach
+</div>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>{{ __('site.hero_title') }}</h1>
+
+<p>
+{{ __('site.hero_description') }}
+</p>
+
+<div class="advantages">
+<div>✓ {{ __('site.advantage_1') }}</div>
+<div>✓ {{ __('site.advantage_2') }}</div>
+<div>✓ {{ __('site.advantage_3') }}</div>
+<div>✓ {{ __('site.advantage_4') }}</div>
+</div>
+
+<a href="#contact" class="btn">
+{{ __('site.apply_button') }}
+</a>
+
+</div>
+
+</section>
+
+<section class="section">
+<div class="container">
+
+<div class="stats">
+
+<div class="stat">
+<h3>500+</h3>
+<p>{{ __('site.applications_count') }}</p>
+</div>
+
+<div class="stat">
+<h3>20+</h3>
+<p>{{ __('site.universities_count') }}</p>
+</div>
+
+<div class="stat">
+<h3>10+</h3>
+<p>{{ __('site.student_countries') }}</p>
+</div>
+
+<div class="stat">
+<h3>95%</h3>
+<p>{{ __('site.success_admissions') }}</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<h2 class="section-title">
+{{ __('site.our_services') }}
+</h2>
+
+<section id="apply" style="padding:60px 20px;">
+
+<div class="contact-form">
+
+    <h2>{{ __('site.get_consultation') }}</h2>
+
+    <p style="margin-bottom:25px;color:#94a3b8;">
+        {{ __('site.contact_description') }}
+    </p>
+
+    @if(session('success'))
+<div class="success-message">
+    {{ session('success') }}
+</div>
+@endif
+
+<div id="successMessage" class="success-message" style="display:none;">
+    ✅ <span id="successText"></span>
+</div>
+
+<form id="applicationForm" class="contact-form">
+    @csrf
+
+        <input
+            type="text"
+            name="full_name"
+            placeholder="{{ __('site.your_name') }}"
+            required
+        >
+
+        <br><br>
+
+        <input
+            type="text"
+            name="phone"
+            placeholder="{{ __('site.phone') }}"
+            required
+        >
+
+        <br><br>
+
+        <input
+            type="text"
+            name="country"
+            placeholder="{{ __('site.country') }}"
+        >
+
+        <br><br>
+
+        <input
+            type="text"
+            name="university"
+            placeholder="{{ __('site.desired_university') }}"
+        >
+
+        <br><br>
+
+        <button type="submit">
+            {{ __('site.get_consultation') }}
+        </button>
+
+    </form>
+
+<div style="margin-top:20px;color:#cbd5e1;text-align:left;">
+✓ {{ __('site.free_consultation') }}<br>
+✓ {{ __('site.answer_15_minutes') }}<br>
+✓ {{ __('site.support_until_admission') }}
+</div>
+
+</div>
+
+</section>
+
+<div class="cards">
+
+<div class="card">
+<h3>{{ __('site.university_selection') }}</h3>
+<p>{{ __('site.university_selection_desc') }}</p>
+</div>
+
+<div class="card">
+<h3>{{ __('site.document_submission') }}</h3>
+<p>{{ __('site.document_submission_desc') }}</p>
+</div>
+
+<div class="card">
+<h3>{{ __('site.student_support') }}</h3>
+<p>{{ __('site.student_support_desc') }}</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<h2 class="section-title">
+{{ __('site.popular_universities') }}
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>ADA University</h3>
+</div>
+
+<div class="card">
+<h3>UNEC</h3>
+</div>
+
+<div class="card">
+<h3>Khazar University</h3>
+</div>
+
+<div class="card">
+<h3>Baku Engineering University</h3>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="contact">
+
+<div class="container">
+
+<h2 class="section-title">
+{{ __('site.contact_us') }}
+</h2>
+
+<div class="card">
+
+<p>Email: info@amirayglobal.com</p>
+
+<br>
+
+<p>WhatsApp: +994 10 226 69 28 </p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+© 2026 Kent Academy Consulting
+</div>
+
+</footer>
+
+<a href="https://wa.me/994102266928?text=Здравствуйте!%20Меня%20интересует%20поступление%20в%20университеты%20Азербайджана."
+   class="whatsapp-button"
+   target="_blank">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="38"
+     height="38"
+     viewBox="0 0 24 24"
+     fill="white">
+
+<path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.52 0 .19 5.33.19 11.88c0 2.09.55 4.13 1.59 5.93L0 24l6.36-1.67a11.84 11.84 0 0 0 5.71 1.46h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.44-8.43zM12.08 21.74a9.8 9.8 0 0 1-4.99-1.36l-.36-.21-3.78.99 1.01-3.68-.23-.38a9.77 9.77 0 0 1-1.5-5.22c0-5.41 4.4-9.81 9.82-9.81 2.62 0 5.08 1.02 6.92 2.87a9.74 9.74 0 0 1 2.88 6.94c0 5.41-4.4 9.82-9.77 9.82zm5.39-7.34c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.65.15-.19.28-.75.95-.91 1.14-.17.19-.34.21-.63.07-.29-.14-1.22-.45-2.33-1.45-.86-.76-1.44-1.69-1.61-1.98-.17-.28-.02-.43.13-.57.13-.13.29-.34.43-.5.14-.17.19-.29.29-.48.09-.19.05-.36-.02-.5-.07-.14-.65-1.57-.89-2.15-.24-.57-.48-.49-.65-.5h-.55c-.19 0-.5.07-.76.36-.26.28-1 1-.99 2.43 0 1.43 1.03 2.81 1.18 3 .14.19 2.03 3.11 4.92 4.36.69.3 1.23.48 1.65.62.69.22 1.32.19 1.82.12.56-.08 1.72-.7 1.96-1.38.24-.69.24-1.27.17-1.39-.07-.12-.26-.19-.55-.33z"/>
+
+</svg>
+
+<span class="whatsapp-tooltip">
+📩 Ask on WhatsApp
+</span>
+
+</a>
+
+<script>
+
+const btn = document.querySelector('.language-btn');
+const menu = document.querySelector('.language-menu');
+
+btn.addEventListener('click', function(e){
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    menu.classList.toggle('show');
+
+});
+
+menu.addEventListener('click', function(e){
+    e.stopPropagation();
+});
+
+document.addEventListener('click', function(){
+
+    if(menu.classList.contains('show')){
+        menu.classList.remove('show');
+    }
+
+});
+
+</script>
+
+<script>
+document.getElementById('applicationForm').addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    let form = this;
+
+    let formData = new FormData(form);
+
+    fetch("{{ LaravelLocalization::localizeUrl('/apply') }}", {
+        method: "POST",
+        headers: {
+            "X-CSRF-TOKEN": document.querySelector('input[name="_token"]').value,
+            "Accept": "application/json"
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        if(data.success){
+
+            document.getElementById('successText').innerText = data.message;
+
+            document.getElementById('successMessage').style.display = 'block';
+
+            form.reset();
+
+            document.getElementById('successMessage')
+                .scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+
+        }
+
+    })
+    .catch(error => {
+        console.error(error);
+    });
+
+});
+</script>
+
+</body>
+</html>
