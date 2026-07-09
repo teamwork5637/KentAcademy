@@ -19,7 +19,7 @@
     @forelse($students as $student)
 
         @php
-            $last = $student->studentMessages->sortByDesc('created_at')->first();
+            $last = $student->messages->sortByDesc('created_at')->first();
         @endphp
 
         <a

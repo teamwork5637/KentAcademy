@@ -24,6 +24,12 @@ class StudentResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?string $navigationLabel = 'Студенты';
+
+    protected static ?string $modelLabel = 'Студент';
+
+    protected static ?string $pluralModelLabel = 'Студенты';
+
     public static function form(Form $form): Form
     {
 return $form
@@ -130,46 +136,47 @@ Tables\Columns\TextColumn::make('manager.name')
 
 ->actions([
 
-Tables\Actions\Action::make('create_account')
-    ->label('Создать кабинет')
-    ->icon('heroicon-o-user')
-    ->color('success')
-    ->visible(fn ($record) => !$record->user_id)
+    Tables\Actions\ViewAction::make(),
 
-    ->action(function ($record) {
+    Tables\Actions\Action::make('create_account')
+        ->label('Создать кабинет')
+        ->icon('heroicon-o-user')
+        ->color('success')
+        ->visible(fn ($record) => !$record->user_id)
+        ->action(function ($record) {
 
-        $password = Str::random(10);
+            $password = Str::random(10);
 
-        $user = User::create([
-            'name' => $record->full_name,
-            'email' => $record->email,
-            'password' => Hash::make($password),
-            'role' => 'student',
-        ]);
+            $user = User::create([
+                'name' => $record->full_name,
+                'email' => $record->email,
+                'password' => Hash::make($password),
+                'role' => 'student',
+            ]);
 
-        $record->update([
-            'user_id' => $user->id,
-        ]);
+            $record->update([
+                'user_id' => $user->id,
+            ]);
 
-        Notification::make()
-            ->title('Кабинет создан')
-            ->body(
-                "Email: {$record->email}\nПароль: {$password}"
-            )
-            ->success()
-            ->persistent()
-            ->send();
-    }),
+            Notification::make()
+                ->title('Кабинет создан')
+                ->body(
+                    "Email: {$record->email}\nПароль: {$password}"
+                )
+                ->success()
+                ->persistent()
+                ->send();
+        }),
 
-
-Tables\Actions\Action::make('account_created')
-    ->label('Кабинет создан')
-    ->icon('heroicon-o-check-circle')
-    ->color('success')
-    ->visible(fn ($record) => $record->user_id)
-    ->disabled(),
+    Tables\Actions\Action::make('account_created')
+        ->label('Кабинет создан')
+        ->icon('heroicon-o-check-circle')
+        ->color('success')
+        ->visible(fn ($record) => $record->user_id)
+        ->disabled(),
 
     Tables\Actions\EditAction::make(),
+
 ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
@@ -194,11 +201,11 @@ public static function getWidgets(): array
     ];
 }
     public static function getPages(): array
-    {
-        return [
-            'index' => Pages\ListStudents::route('/'),
-            'create' => Pages\CreateStudent::route('/create'),
-            'edit' => Pages\EditStudent::route('/{record}/edit'),
-        ];
-    }
+{
+    return [
+        'index'  => Pages\ListStudents::route('/'),
+        'create' => Pages\CreateStudent::route('/create'),
+        'view'   => Pages\ViewStudent::route('/{record}'),
+        'edit'   => Pages\EditStudent::route('/{record}/edit'),
+    ];
 }

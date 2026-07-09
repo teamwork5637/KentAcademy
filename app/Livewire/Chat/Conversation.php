@@ -4,7 +4,7 @@ namespace App\Livewire\Chat;
 
 use Livewire\Component;
 use App\Models\Student;
-use App\Models\StudentMessage;
+use App\Models\Message;
 use Illuminate\Support\Facades\Auth;
 
 class Conversation extends Component
@@ -33,9 +33,9 @@ public function refreshChat()
 
 private function loadStudents()
 {
-    $query = Student::with('studentMessages')
+    $query = Student::with('messages')
     ->withCount([
-        'studentMessages as unread_count' => function ($q) {
+        'messages as unread_count' => function ($q) {
             $q->where('is_manager', false)
               ->where('is_read', false);
         }
@@ -58,7 +58,7 @@ private function loadMessages()
     }
 
     $this->messages = $this->selectedStudent
-        ->studentMessages()
+        ->messages()
         ->with('user')
         ->orderBy('created_at')
         ->get();
@@ -75,6 +75,13 @@ public function selectStudent($studentId)
 
     $this->loadMessages();
 
+    Message::where('student_id', $studentId)
+    ->where('is_manager', false)
+    ->where('is_read', false)
+    ->update([
+        'is_read' => true,
+    ]);
+
     $this->loadStudents();
 }
 
@@ -88,7 +95,7 @@ public function selectStudent($studentId)
             'newMessage' => 'required|string|max:5000',
         ]);
 
-        StudentMessage::create([
+            Message::create([
             'student_id' => $this->selectedStudent->id,
             'user_id' => Auth::id(),
             'message' => $this->newMessage,

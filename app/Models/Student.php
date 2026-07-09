@@ -31,7 +31,7 @@ protected $casts = [
 
 public function user()
 {
-    return $this->belongsTo(User::class);
+    return $this->belongsTo(User::class, 'user_id');
 }
 
 public function studentDocuments()
@@ -41,7 +41,7 @@ public function studentDocuments()
 
 public function manager()
 {
-    return $this->belongsTo(User::class);
+    return $this->belongsTo(User::class, 'manager_id');
 }
 
 public function comments()
@@ -49,11 +49,6 @@ public function comments()
     return $this->hasMany(StudentComment::class);
 }
 public function messages()
-{
-    return $this->hasMany(Message::class);
-}
-
-public function studentMessages()
 {
     return $this->hasMany(Message::class);
 }
