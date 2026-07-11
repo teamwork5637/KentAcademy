@@ -1,21 +1,9 @@
-@extends('filament::page')
+<x-filament-panels::page>
+    <h1 class="text-3xl font-bold">
+        Student Workspace работает 🎉
+    </h1>
 
-@section('content')
-
-<x-student.header />
-
-<x-student.student-card />
-
-<x-student.quick-actions />
-
-<x-student.progress />
-
-<x-student.documents />
-
-<x-student.conversation />
-
-<x-student.timeline />
-
-<x-student.comments />
-
-@endsection
+    <p class="mt-4">
+        Теперь можно подключать новый дизайн CRM.
+    </p>
+</x-filament-panels::page>
