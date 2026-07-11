@@ -203,9 +203,13 @@ public static function getWidgets(): array
     public static function getPages(): array
 {
     return [
-        'index'  => Pages\ListStudents::route('/'),
+        'index' => Pages\ListStudents::route('/'),
         'create' => Pages\CreateStudent::route('/create'),
-        'view'   => Pages\ViewStudent::route('/{record}'),
-        'edit'   => Pages\EditStudent::route('/{record}/edit'),
+        'view' => Pages\ViewStudent::route('/{record}'),
+        'edit' => Pages\EditStudent::route('/{record}/edit'),
+
+        'workspace' => Pages\StudentWorkspace::route('/{record}/workspace'),
     ];
+}
+
 }

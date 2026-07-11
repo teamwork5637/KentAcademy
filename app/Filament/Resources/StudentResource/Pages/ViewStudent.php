@@ -13,6 +13,13 @@ class ViewStudent extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            Actions\Action::make('workspace')
+                ->label('Workspace')
+                ->icon('heroicon-o-squares-2x2')
+                ->url(fn () => StudentResource::getUrl('workspace', [
+                    'record' => $this->record,
+                ])),
+
             Actions\EditAction::make(),
         ];
     }
