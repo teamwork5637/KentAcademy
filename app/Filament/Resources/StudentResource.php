@@ -136,7 +136,12 @@ Tables\Columns\TextColumn::make('manager.name')
 
 ->actions([
 
-    Tables\Actions\ViewAction::make(),
+    Tables\Actions\Action::make('workspace')
+    ->label('Workspace')
+    ->icon('heroicon-o-squares-2x2')
+    ->url(fn ($record) => static::getUrl('workspace', [
+        'record' => $record,
+    ])),
 
     Tables\Actions\Action::make('create_account')
         ->label('Создать кабинет')
